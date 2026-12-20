@@ -1,0 +1,436 @@
+ 
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pieces of an Archive</title>
+
+  <style>
+    body {
+      margin: 0;
+      background: white;
+      font-family: Arial, sans-serif;
+    }
+
+    nav {
+      position: fixed;
+      top: 35px;
+      left: 35px;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    nav a {
+      color: black;
+      text-decoration: none;
+      font-size: 12px;
+    }
+nav a:hover,
+nav a.active {
+  color: red;
+}
+    
+
+    .home {
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    h1 {
+      font-size: 18px;
+      font-weight: normal;
+    }
+  </style>
+</head>
+
+<body>
+  <nav>
+  <a href="index.html?home=1">Home</a>
+  <a href="explore.html" class="active">Explore</a>
+  <a href="works.html">Works</a>
+  <a href="about.html">About</a>
+</nav>
+
+  
+  <style>
+  html {
+    scroll-behavior: smooth;
+  }
+
+  .explore {
+    position: relative;
+    min-height: 2900px;
+    background: white;
+    overflow: hidden;
+    visibility: hidden;
+  }
+
+  .artwork {
+    position: absolute;
+    width: var(--width);
+    top: var(--top);
+    left: var(--left);
+    height: auto;
+  }
+
+  .artwork img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .artwork .caption {
+  visibility: hidden;
+  font-size: 11px;
+  line-height: 1.6;
+  margin-top: 8px;
+  color: #888888;
+}
+
+.artwork:hover .caption {
+  visibility: visible;
+}
+
+
+</style>
+
+<section id="explore" class="explore">
+
+  <div class="artwork"
+       style="--width:15%; --top:120px; --left:12%;">
+    <img src="images/painting_lace1.jpeg" alt="Lace painting">
+    <div class="caption">
+  작품 제목, 2026, 재료, 크기
+</div>
+  </div>
+
+  <div class="artwork"
+       style="--width:14%; --top:300px; --left:43%;">
+    <img src="images/painting_body.jpeg" alt="Body painting">
+  </div>
+
+  <div class="artwork"
+       style="--width:18%; --top:80px; --left:72%;">
+    <img src="images/glass.jpeg" alt="Glass artwork">
+  </div>
+
+  <div class="artwork"
+       style="--width:16%; --top:650px; --left:15%;">
+    <img src="images/painting_flower2.jpeg" alt="Flower painting">
+  </div>
+
+  <div class="artwork"
+       style="--width:18%; --top:1050px; --left:65%;">
+    <img src="images/painting_lace3.jpeg" alt="Lace painting">
+  </div>
+
+  <div class="artwork"
+       style="--width:14%; --top:1200px; --left:40%;">
+    <img src="images/painting_moss.jpeg" alt="Moss painting">
+  </div>
+<div class="artwork"
+     style="--width:16%; --top:500px; --left:73%;">
+  <img src="images/glass (2).jpeg" alt="Glass 2">
+</div>
+
+<div class="artwork"
+     style="--width:15%; --top:1050px; --left:12%;">
+  <img src="images/glass (3).jpeg" alt="Glass 3">
+</div>
+
+<div class="artwork"
+     style="--width:17%; --top:1450px; --left:70%;">
+  <img src="images/glass (4).jpeg" alt="Glass 4">
+</div>
+
+<div class="artwork"
+     style="--width:16%; --top:1650px; --left:25%;">
+  <img src="images/glass (5).jpeg" alt="Glass 5">
+</div>
+
+<div class="artwork"
+     style="--width:18%; --top:2050px; --left:48%;">
+  <img src="images/glass (6).jpeg" alt="Glass 6">
+</div>
+
+<div class="artwork"
+     style="--width:15%; --top:2250px; --left:12%;">
+  <img src="images/glass (7).jpeg" alt="Glass 7">
+</div>
+
+</section>
+
+<script src="arena.js"></script>
+<script>
+(function () {
+  const explore = document.querySelector('#explore');
+  if (!explore) return;
+
+  const artworks = Array.from(
+    explore.querySelectorAll('.artwork')
+  );
+
+  function shuffle(items) {
+    const result = [...items];
+
+    for (let i = result.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [result[i], result[j]] = [result[j], result[i]];
+    }
+
+    return result;
+  }
+
+  function randomizeExplore() {
+    const areaWidth = explore.clientWidth;
+    const mobile = areaWidth < 700;
+    const margin = mobile ? 18 : 55;
+    const gap = mobile ? 20 : 35;
+
+    const placed = [];
+    const shuffled = shuffle(artworks);
+
+    // 먼저 이미지 크기 정하기
+    shuffled.forEach(artwork => {
+      const widthPercent = mobile
+        ? 25 + Math.random() * 15
+        : 12 + Math.random() * 11;
+
+      artwork.style.width = widthPercent + '%';
+      artwork.style.left = '0px';
+      artwork.style.top = '0px';
+    });
+
+    // 실제 사진 크기를 확인한 뒤 배치
+    shuffled.forEach(artwork => {
+      const width = artwork.offsetWidth;
+      const height = artwork.offsetHeight;
+
+      let position = null;
+
+      // 겹치지 않는 위치 찾기
+      for (let attempt = 0; attempt < 500; attempt++) {
+        const maxLeft = Math.max(
+          margin,
+          areaWidth - width - margin
+        );
+
+        const left =
+          margin + Math.random() * (maxLeft - margin);
+
+        const top = 100 + Math.random() *
+          Math.max(500, artworks.length * 260);
+
+        const overlaps = placed.some(other => {
+          return !(
+            left + width + gap < other.left ||
+            left > other.left + other.width + gap ||
+            top + height + gap < other.top ||
+            top > other.top + other.height + gap
+          );
+        });
+
+        if (!overlaps) {
+          position = { left, top, width, height };
+          break;
+        }
+      }
+
+      // 자리가 없으면 맨 아래에 배치
+      if (!position) {
+        const bottom = placed.length
+          ? Math.max(...placed.map(p => p.top + p.height))
+          : 100;
+
+        position = {
+          left: margin,
+          top: bottom + gap,
+          width,
+          height
+        };
+      }
+
+      artwork.style.left = position.left + 'px';
+      artwork.style.top = position.top + 'px';
+
+      placed.push(position);
+    });
+
+    const bottom = Math.max(
+      ...placed.map(p => p.top + p.height)
+    );
+
+    explore.style.minHeight = (bottom + 180) + 'px';
+    moveShuffleDot();
+  }
+
+  // 이미지가 모두 로딩된 뒤 실행
+   let shuffleTimer = null;
+
+
+function animateExplore() {
+  clearTimeout(shuffleTimer);
+
+  randomizeExplore();
+  explore.style.visibility = 'visible';
+
+  shuffleTimer = setTimeout(() => {
+    randomizeExplore();
+
+    shuffleTimer = setTimeout(() => {
+      randomizeExplore();
+
+      shuffleTimer = setTimeout(() => {
+        randomizeExplore();
+        shuffleTimer = null;
+      }, 400);
+
+    }, 400);
+
+  }, 800);
+}
+
+
+  window.addEventListener('load', async () => {
+  try {
+    const results = await Promise.all([
+      getArenaImages('painting'),
+      getArenaImages('glass'),
+      getArenaImages('pieces')
+    ]);
+
+    const newArtworks = [];
+
+    for (const block of results.flat()) {
+      const url = block.image?.display?.url
+        || block.image?.original?.url;
+
+      if (!url) continue;
+
+      const artwork = document.createElement('div');
+      artwork.className = 'artwork';
+
+      const img = document.createElement('img');
+      img.src = url;
+      img.alt = block.alt_text || block.title || '';
+
+      const caption = document.createElement('div');
+      caption.className = 'caption';
+
+      const title = block.title || '';
+      const cleanTitle = /\.(jpeg|jpg|png|webp|heic)$/i.test(title)
+        ? '' : title;
+
+      caption.textContent = [cleanTitle, block.description]
+        .filter(Boolean).join('\n');
+
+      caption.style.whiteSpace = 'pre-line';
+
+      artwork.appendChild(img);
+      if (caption.textContent) artwork.appendChild(caption);
+
+      newArtworks.push(artwork);
+    }
+
+    await Promise.all(newArtworks.map(artwork =>
+      artwork.querySelector('img').decode().catch(() => {})
+    ));
+
+    const loaded = newArtworks.filter(artwork =>
+      artwork.querySelector('img').naturalWidth > 0
+    );
+
+    if (loaded.length) {
+      artworks.forEach(artwork => artwork.remove());
+
+      loaded.forEach(artwork => explore.appendChild(artwork));
+
+      artworks.splice(0, artworks.length, ...loaded);
+    }
+
+  } catch (error) {
+    console.error(error);
+  }
+
+  animateExplore();
+});
+
+  const exploreLink = document.querySelector(
+    'nav a[href="#explore"]'
+  );
+
+  if (exploreLink) {
+    exploreLink.addEventListener('click', animateExplore);
+  }
+
+ 
+const shuffleDots = Array.from({ length: 3 }, () => {
+  const dot = document.createElement('button');
+
+  dot.textContent = '●';
+  dot.title = 'Shuffle';
+  dot.setAttribute('aria-label', 'Shuffle images');
+
+  dot.style.cssText = `
+    position: absolute;
+    color: red;
+    background: none;
+    border: none;
+    font-size: 18px;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    transform: translate(-50%, -50%);
+    cursor: pointer;
+    z-index: 9999;
+  `;
+
+  dot.addEventListener('click', (event) => {
+  if (event.detail > 0) dot.blur();
+  animateExplore();
+});dot.addEventListener('click', animateExplore);
+  explore.appendChild(dot);
+
+  return dot;
+});
+
+function moveShuffleDot() {
+  const width = explore.clientWidth;
+  const height = explore.clientHeight;
+  const zoneHeight = height / 3;
+
+  shuffleDots.forEach((dot, index) => {
+    dot.style.display = 'none';
+
+    for (let i = 0; i < 500; i++) {
+      const x = width * (0.2 + Math.random() * 0.6);
+      const y = index * zoneHeight + 50
+        + Math.random() * Math.max(0, zoneHeight - 100);
+
+      const overlap = artworks.some(artwork => {
+        return (
+          x + 26 > artwork.offsetLeft &&
+          x - 26 < artwork.offsetLeft + artwork.offsetWidth &&
+          y + 26 > artwork.offsetTop &&
+          y - 26 < artwork.offsetTop + artwork.offsetHeight
+        );
+      });
+
+      if (!overlap) {
+        dot.style.left = x + 'px';
+        dot.style.top = y + 'px';
+        dot.style.display = 'block';
+        break;
+      }
+    }
+  });
+}
+
+})();
+</script>
+</body>
+</html>

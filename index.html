@@ -1,684 +1,73 @@
- 
+
 <!DOCTYPE html>
-<html lang="ko">
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Pieces of an Archive</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pieces of an Archive</title>
 
-  <style>
-    body {
-      margin: 0;
-      background: white;
-      font-family: Arial, sans-serif;
-    }
+<style>
+body {
+  margin: 0;
+  background: white;
+  font-family: Arial, sans-serif;
+}
 
-    nav {
-      position: fixed;
-      top: 35px;
-      left: 35px;
-      z-index: 9999;
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
+nav {
+  position: fixed;
+  top: 35px;
+  left: 35px;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
 
-    nav a {
-      color: black;
-      text-decoration: none;
-      font-size: 12px;
-    }
+nav a {
+  color: black;
+  text-decoration: none;
+  font-size: 12px;
+}
 
-    .home {
-      height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-    }
+nav a:hover,
+nav a.active {
+  color: red;
+}
 
-    h1 {
-      font-size: 18px;
-      font-weight: normal;
-    }
-  </style>
+.home {
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+h1 {
+  font-size: 18px;
+  font-weight: normal;
+}
+</style>
 </head>
 
 <body>
-  <nav>
-    <a href="#explore">Explore</a>
-    <a href="#works">Works</a>
-    <a href="#pieces">Pieces</a>
-    <a href="#about">About</a>
-  </nav>
 
-  <section class="home">
-    <h1>Pieces of an Archive</h1>
-  </section>
-  <style>
-  html {
-    scroll-behavior: smooth;
-  }
-
-  .explore {
-    position: relative;
-    min-height: 2900px;
-    background: white;
-    overflow: hidden;
-  }
-
-  .artwork {
-    position: absolute;
-    width: var(--width);
-    top: var(--top);
-    left: var(--left);
-    height: auto;
-  }
-
-  .artwork img {
-    display: block;
-    width: 100%;
-    height: auto;
-  }
-
-
-</style>
-
-<section id="explore" class="explore">
-
-  <div class="artwork"
-       style="--width:15%; --top:120px; --left:12%;">
-    <img src="images/painting_lace1.jpeg" alt="Lace painting">
-  </div>
-
-  <div class="artwork"
-       style="--width:14%; --top:300px; --left:43%;">
-    <img src="images/painting_body.jpeg" alt="Body painting">
-  </div>
-
-  <div class="artwork"
-       style="--width:18%; --top:80px; --left:72%;">
-    <img src="images/glass.jpeg" alt="Glass artwork">
-  </div>
-
-  <div class="artwork"
-       style="--width:16%; --top:650px; --left:15%;">
-    <img src="images/painting_flower2.jpeg" alt="Flower painting">
-  </div>
-
-  <div class="artwork"
-       style="--width:18%; --top:1050px; --left:65%;">
-    <img src="images/painting_lace3.jpeg" alt="Lace painting">
-  </div>
-
-  <div class="artwork"
-       style="--width:14%; --top:1200px; --left:40%;">
-    <img src="images/painting_moss.jpeg" alt="Moss painting">
-  </div>
-<div class="artwork"
-     style="--width:16%; --top:500px; --left:73%;">
-  <img src="images/glass (2).jpeg" alt="Glass 2">
-</div>
-
-<div class="artwork"
-     style="--width:15%; --top:1050px; --left:12%;">
-  <img src="images/glass (3).jpeg" alt="Glass 3">
-</div>
-
-<div class="artwork"
-     style="--width:17%; --top:1450px; --left:70%;">
-  <img src="images/glass (4).jpeg" alt="Glass 4">
-</div>
-
-<div class="artwork"
-     style="--width:16%; --top:1650px; --left:25%;">
-  <img src="images/glass (5).jpeg" alt="Glass 5">
-</div>
-
-<div class="artwork"
-     style="--width:18%; --top:2050px; --left:48%;">
-  <img src="images/glass (6).jpeg" alt="Glass 6">
-</div>
-
-<div class="artwork"
-     style="--width:15%; --top:2250px; --left:12%;">
-  <img src="images/glass (7).jpeg" alt="Glass 7">
-</div>
-
-</section>
-<style>
-  .works {
-    min-height: 100vh;
-    padding: 100px 8% 120px 18%;
-    background: white;
-    box-sizing: border-box;
-  }
-
-  .works h2 {
-    font-size: 22px;
-    font-weight: normal;
-    margin-bottom: 30px;
-  }
-
-  .works-filter {
-    display: flex;
-    gap: 25px;
-    margin-bottom: 45px;
-  }
-
-  .works-filter button {
-    border: none;
-    background: none;
-    padding: 0;
-    font-size: 12px;
-    cursor: pointer;
-    color: #777;
-  }
-
-  .works-filter button.active {
-    color: black;
-    text-decoration: underline;
-  }
-
-  .works-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 55px 35px;
-    align-items: start;
-  }
-
-  .work-item img {
-    width: 100%;
-    height: auto;
-    display: block;
-  }
-
-  .work-item p {
-    font-size: 11px;
-    margin-top: 12px;
-  }
-
-  @media (max-width: 700px) {
-    .works {
-      padding: 100px 7%;
-    }
-
-    .works-grid {
-      grid-template-columns: repeat(2, 1fr);
-      gap: 30px 15px;
-    }
-  }
-</style>
-
-<section id="works" class="works">
-  <h2>Works</h2>
-
-  <div class="works-filter">
-    <button class="active" data-filter="all">All</button>
-    <button data-filter="painting">Painting</button>
-    <button data-filter="glass">Glass</button>
-      </div>
-
-  <div class="works-grid">
-
-    <div class="work-item" data-category="painting">
-      <img src="images/painting_lace1.jpeg" alt="Painting">
-      <p>Painting</p>
-    </div>
-
-    <div class="work-item" data-category="glass">
-      <img src="images/glass.jpeg" alt="Glass">
-      <p>Glass</p>
-    </div>
-
-    <div class="work-item" data-category="painting">
-      <img src="images/painting_body.jpeg" alt="Painting">
-      <p>Painting</p>
-    </div>
-
-    <div class="work-item" data-category="painting">
-      <img src="images/painting_flower2.jpeg" alt="Painting">
-      <p>Painting</p>
-    </div>
-
-    <div class="work-item" data-category="glass">
-      <img src="images/glass (2).jpeg" alt="Glass">
-      <p>Glass</p>
-    </div>
-
-    <div class="work-item" data-category="glass">
-      <img src="images/glass (3).jpeg" alt="Glass">
-      <p>Glass</p>
-    </div>
-
-  </div>
-</section>
-<script>
-  const filterButtons = document.querySelectorAll(
-    '.works-filter button'
-  );
-
-  const workItems = document.querySelectorAll(
-    '.work-item'
-  );
-
-  filterButtons.forEach(button => {
-    button.addEventListener('click', () => {
-      const filter = button.dataset.filter;
-
-      filterButtons.forEach(btn => {
-        btn.classList.remove('active');
-      });
-
-      button.classList.add('active');
-
-      workItems.forEach(item => {
-        const category = item.dataset.category;
-
-        item.style.display =
-          filter === 'all' || category === filter
-            ? 'block'
-            : 'none';
-      });
-    });
-  });
-</script>
-<script>
-(function () {
-  const explore = document.querySelector('#explore');
-  if (!explore) return;
-
-  const artworks = Array.from(
-    explore.querySelectorAll('.artwork')
-  );
-
-  function shuffle(items) {
-    const result = [...items];
-
-    for (let i = result.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [result[i], result[j]] = [result[j], result[i]];
-    }
-
-    return result;
-  }
-
-  function randomizeExplore() {
-    const areaWidth = explore.clientWidth;
-    const mobile = areaWidth < 700;
-    const margin = mobile ? 18 : 55;
-    const gap = mobile ? 20 : 35;
-
-    const placed = [];
-    const shuffled = shuffle(artworks);
-
-    // 먼저 이미지 크기 정하기
-    shuffled.forEach(artwork => {
-      const widthPercent = mobile
-        ? 25 + Math.random() * 15
-        : 12 + Math.random() * 11;
-
-      artwork.style.width = widthPercent + '%';
-      artwork.style.left = '0px';
-      artwork.style.top = '0px';
-    });
-
-    // 실제 사진 크기를 확인한 뒤 배치
-    shuffled.forEach(artwork => {
-      const width = artwork.offsetWidth;
-      const height = artwork.offsetHeight;
-
-      let position = null;
-
-      // 겹치지 않는 위치 찾기
-      for (let attempt = 0; attempt < 500; attempt++) {
-        const maxLeft = Math.max(
-          margin,
-          areaWidth - width - margin
-        );
-
-        const left =
-          margin + Math.random() * (maxLeft - margin);
-
-        const top = 100 + Math.random() *
-          Math.max(500, artworks.length * 260);
-
-        const overlaps = placed.some(other => {
-          return !(
-            left + width + gap < other.left ||
-            left > other.left + other.width + gap ||
-            top + height + gap < other.top ||
-            top > other.top + other.height + gap
-          );
-        });
-
-        if (!overlaps) {
-          position = { left, top, width, height };
-          break;
-        }
-      }
-
-      // 자리가 없으면 맨 아래에 배치
-      if (!position) {
-        const bottom = placed.length
-          ? Math.max(...placed.map(p => p.top + p.height))
-          : 100;
-
-        position = {
-          left: margin,
-          top: bottom + gap,
-          width,
-          height
-        };
-      }
-
-      artwork.style.left = position.left + 'px';
-      artwork.style.top = position.top + 'px';
-
-      placed.push(position);
-    });
-
-    const bottom = Math.max(
-      ...placed.map(p => p.top + p.height)
-    );
-
-    explore.style.minHeight = (bottom + 180) + 'px';
-  }
-
-  // 이미지가 모두 로딩된 뒤 실행
-   let shuffleTimer = null;
-
-  function animateExplore() {
-    if (shuffleTimer !== null) {
-      clearInterval(shuffleTimer);
-      shuffleTimer = null;
-    }
-
-    let count = 0;
-
-    // 첫 번째 배치
-    randomizeExplore();
-
-    // 두 번째, 세 번째, 마지막 배치
-    shuffleTimer = setInterval(() => {
-      randomizeExplore();
-      count++;
-
-      if (count >= 3) {
-        clearInterval(shuffleTimer);
-        shuffleTimer = null;
-      }
-    }, 400);
-  }
-
-  window.addEventListener('load', animateExplore);
-
-  const exploreLink = document.querySelector(
-    'nav a[href="#explore"]'
-  );
-
-  if (exploreLink) {
-    exploreLink.addEventListener('click', animateExplore);
-  }
-
-})();
-</script>
-<style>
-  .about {
-    min-height: 100vh;
-    padding: 120px 12% 150px 22%;
-    background: white;
-    box-sizing: border-box;
-  }
-
-  .about h2 {
-    font-size: 22px;
-    font-weight: normal;
-    margin: 0 0 35px;
-  }
-
-  .about-content {
-    max-width: 650px;
-  }
-
-  .about-index {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px 24px;
-    margin-bottom: 45px;
-  }
-
-  .about-index a {
-    font-size: 12px;
-    color: #777;
-    text-decoration: none;
-  }
-
-  .about-index a:hover {
-    color: black;
-    text-decoration: underline;
-  }
-
-  .about-language {
-    display: flex;
-    gap: 16px;
-    margin-bottom: 95px;
-  }
-
-  .about-language button {
-    padding: 0;
-    border: none;
-    background: none;
-    color: #999;
-    font-size: 12px;
-    cursor: pointer;
-  }
-
-  .about-language button.active {
-    color: black;
-    text-decoration: underline;
-  }
-
-  .about-block {
-    margin-bottom: 115px;
-    scroll-margin-top: 110px;
-  }
-
-  .about-label {
-    font-size: 11px;
-    color: #888;
-    margin-bottom: 25px;
-  }
-
-  .about-block h3 {
-    font-size: 16px;
-    font-weight: normal;
-    margin: 0 0 28px;
-  }
-
-  .about-block h4 {
-    font-size: 13px;
-    font-weight: normal;
-    margin: 35px 0 12px;
-  }
-
-  .about-block p {
-    font-size: 13px;
-    line-height: 2.1;
-    margin: 0 0 22px;
-  }
-
-  .about [data-lang] {
-    display: none;
-  }
-
-  .about [data-lang].active {
-    display: block;
-  }
-
-  .about-contact a {
-    color: black;
-    text-decoration: none;
-  }
-
-  .about-contact a:hover {
-    text-decoration: underline;
-  }
-
-  @media (max-width: 700px) {
-    .about {
-      padding: 100px 8% 100px 18%;
-    }
-
-    .about-block {
-      margin-bottom: 80px;
-    }
-  }
-</style>
-
-<section id="about" class="about">
-  <h2>About</h2>
-
-  <div class="about-content">
-
-    <div class="about-index">
-      <a href="#about-website">Website</a>
-      <a href="#about-statement">Artist Statement</a>
-      <a href="#about-cv">CV</a>
-      <a href="#about-contact">Contact</a>
-    </div>
-
-    <div class="about-language">
-      <button class="active" data-about-lang="ko">KR</button>
-      <button data-about-lang="en">EN</button>
-    </div>
-
-    <!-- WEBSITE -->
-    <div id="about-website" class="about-block">
-      <div class="about-label">01 — WEBSITE</div>
-      <h3>Pieces of an Archive</h3>
-
-      <div data-lang="ko" class="active">
-        <p>작업을 하다 보면 완성작 외에도 수많은 이미지와 흔적이 남는다. 이러한 것들을 단순한 과정 자료가 아니라 작업을 구성하는 하나의 ‘piece’로 바라보고자 한다.</p>
-
-        <p>서로 다른 시기에 만들어진 회화, 유리, 오브제와 작업 과정의 기록들을 하나의 아카이브 안에 모은다. 이미지들은 고정된 순서 없이 매번 다른 위치에 배치되며, 그 안에서 반복되는 형태와 이미지 사이의 연결점을 발견할 수 있도록 한다.</p>
-
-        <p>완성된 작품뿐 아니라 작업을 구성하는 다양한 이미지와 흔적들을 보여주고, 이들이 서로 다른 관계를 만들어가는 과정을 웹을 통해 드러내고자 한다.</p>
-      </div>
-
-      <div data-lang="en">
-        <p>Throughout the process of making art, countless images and traces remain beyond the finished work. Rather than treating them simply as documentation, I see each as a piece that contributes to the work itself.</p>
-
-        <p>This archive brings together paintings, glass works, objects, and records of the working process from different moments in time. The images appear in changing arrangements, allowing recurring forms and unexpected connections to emerge.</p>
-
-        <p>By bringing together finished works and the fragments surrounding them, the website explores how images can form different relationships with one another.</p>
-      </div>
-    </div>
-
-    <!-- ARTIST STATEMENT -->
-    <div id="about-statement" class="about-block">
-      <div class="about-label">02 — ARTIST STATEMENT</div>
-      <h3>Artist Statement</h3>
-
-      <div data-lang="ko" class="active">
-        <p>아름답다고 여겨지는 것들 사이에서 생겨나는 불편함을 다룬다. 순결에 대한 집착과 그 안에서 느낀 모순은 깨끗함과 더러움에 대한 질문으로 이어진다. 순수함과 불순함은 서로 반대되는 상태처럼 보이지만, 그 경계는 생각보다 쉽게 흐려진다.</p>
-
-        <p>여성의 몸, 레이스, 꽃과 유리처럼 아름답고 섬세한 이미지들을 바라보면서도 종종 그 안에서 얼룩이나 상처, 가려진 흔적을 떠올린다. 이러한 형상들을 확대하거나 일부를 가리고, 늘이거나 겹치면서 익숙한 모습에서 조금씩 벗어나게 한다. 반대로 불결하거나 불길하다고 여겨지는 대상에서도 아름다움을 발견한다. 나비와 나방을 구분하듯, 비슷한 형상을 서로 다른 감각으로 받아들이기도 한다.</p>
-
-        <p>작업은 깨끗함과 더러움을 명확히 구분하기보다 그 사이에서 감각이 흔들리는 순간에 머문다. 그 경계를 정하는 대신, 무엇이 자신을 그렇게 느끼게 하는지 들여다보는 과정이다.</p>
-      </div>
-
-      <div data-lang="en">
-        <p>My work explores the discomfort that emerges within things considered beautiful. My fixation on purity and the contradictions I felt within it have led me to question the distinction between cleanliness and impurity. Purity and impurity may seem like opposing states, yet the boundary between them is more easily blurred than it appears.</p>
-
-        <p>When looking at beautiful and delicate images such as the female body, lace, flowers, and glass, I often imagine stains, wounds, or traces of something concealed within them. By enlarging, partially obscuring, stretching, or overlapping these forms, I gradually shift them away from their familiar appearances. Conversely, I also find beauty in things considered unclean or ominous. Just as we distinguish butterflies from moths, we sometimes perceive similar forms in entirely different ways.</p>
-
-        <p>Rather than clearly separating cleanliness from dirtiness, my work lingers in moments when our perceptions waver between the two. Instead of defining these boundaries, it becomes a process of examining what makes us perceive things the way we do.</p>
-      </div>
-    </div>
-
-    <!-- CV -->
-    <div id="about-cv" class="about-block">
-      <div class="about-label">03 — CV</div>
-
-      <div data-lang="ko" class="active">
-        <h3>최민서</h3>
-        <p>2003년생, 대한민국</p>
-
-        <h4>학력</h4>
-        <p>홍익대학교 동양화과 재학, 도예유리과 복수전공</p>
-
-        <h4>단체전</h4>
-        <p>2026 《truehood》, 홍익대학교</p>
-        <p>2025 《어떤 말들은 입 없이 전해지고》, 배렴가옥</p>
-      </div>
-
-      <div data-lang="en">
-        <h3>Minseo Choi</h3>
-        <p>Born in 2003, South Korea</p>
-
-        <h4>Education</h4>
-        <p>Hongik University, BFA in Oriental Painting, Double Major in Ceramics and Glass (In Progress)</p>
-
-        <h4>Group Exhibitions</h4>
-        <p>2026 truehood, Hongik University, South Korea</p>
-        <p>2025 어떤 말들은 입 없이 전해지고, Baeryeom House, South Korea</p>
-      </div>
-    </div>
-
-    <!-- CONTACT -->
-    <div id="about-contact" class="about-block about-contact">
-      <div class="about-label">04 — CONTACT</div>
-      <h3>Contact</h3>
-
-      <p>
-        <a href="mailto:0es.uiw2003@gmail.com">
-          0es.uiw2003@gmail.com
-        </a>
-      </p>
-
-      <p>
-        <a href="https://www.instagram.com/0es.uiw"
-           target="_blank" rel="noopener noreferrer">
-          Instagram — @0es.uiw
-        </a>
-      </p>
-    </div>
-
-  </div>
+<nav>
+  <a href="index.html?home=1" class="active">Home</a>
+  <a href="explore.html">Explore</a>
+  <a href="works.html">Works</a>
+  <a href="about.html">About</a>
+</nav>
+
+<section class="home">
+  <h1>Pieces of an Archive</h1>
 </section>
 
 <script>
-(function () {
-  const about = document.querySelector('#about');
-  const buttons = about.querySelectorAll(
-    '.about-language button'
-  );
-  const languageSections = about.querySelectorAll(
-    '[data-lang]'
-  );
-
-  buttons.forEach(button => {
-    button.addEventListener('click', () => {
-      const selected = button.dataset.aboutLang;
-
-      buttons.forEach(btn => {
-        btn.classList.toggle(
-          'active',
-          btn.dataset.aboutLang === selected
-        );
-      });
-
-      languageSections.forEach(section => {
-        section.classList.toggle(
-          'active',
-          section.dataset.lang === selected
-        );
-      });
-    });
-  });
-})();
+if (!new URLSearchParams(window.location.search).has('home')) {
+  setTimeout(() => {
+    window.location.replace('explore.html');
+  }, 2000);
+}
 </script>
 
 </body>
 </html>
-

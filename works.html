@@ -1,0 +1,249 @@
+ 
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pieces of an Archive</title>
+
+  <style>
+    body {
+      margin: 0;
+      background: white;
+      font-family: Arial, sans-serif;
+    }
+
+    nav {
+      position: fixed;
+      top: 35px;
+      left: 35px;
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    nav a {
+      color: black;
+      text-decoration: none;
+      font-size: 12px;
+    }
+    nav a.active,
+    nav a:hover {
+     color: red;
+    }
+
+    .home {
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    h1 {
+      font-size: 18px;
+      font-weight: normal;
+    }
+  </style>
+</head>
+
+<body>
+ <nav>
+  <a href="index.html?home=1">Home</a>
+  <a href="explore.html">Explore</a>
+  <a href="works.html" class="active">Works</a>
+  <a href="about.html">About</a>
+</nav>
+    
+
+ 
+<style>
+  .works {
+    min-height: 100vh;
+    padding: 100px 8% 120px 18%;
+    background: white;
+    box-sizing: border-box;
+  }
+
+  .works h2 {
+    font-size: 22px;
+    font-weight: normal;
+    margin-bottom: 30px;
+  }
+
+  .works-filter {
+    display: flex;
+    gap: 25px;
+    margin-bottom: 45px;
+  }
+
+  .works-filter button {
+    border: none;
+    background: none;
+    padding: 0;
+    font-size: 12px;
+    cursor: pointer;
+    color: #777;
+  }
+
+  .works-filter button.active {
+    color: black;
+    text-decoration: underline;
+  }
+
+  .works-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 55px 35px;
+    align-items: start;
+  }
+
+  .work-item img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .work-item p {
+    font-size: 11px;
+    margin-top: 12px;
+  }
+
+  @media (max-width: 700px) {
+    .works {
+      padding: 100px 7%;
+    }
+
+    .works-grid {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 30px 15px;
+    }
+  }
+</style>
+
+<section id="works" class="works">
+  <h2>Works</h2>
+
+  <div class="works-filter">
+    <button class="active" data-filter="all">All</button>
+    <button data-filter="painting">Painting</button>
+    <button data-filter="glass">Glass</button>
+    <button data-filter="pieces">Pieces</button>
+      </div>
+
+  <div class="works-grid">
+
+    <div class="work-item" data-category="painting">
+      <img src="images/painting_lace1.jpeg" alt="Painting">
+      <p>Painting</p>
+    </div>
+
+    <div class="work-item" data-category="glass">
+      <img src="images/glass.jpeg" alt="Glass">
+      <p>Glass</p>
+    </div>
+
+    <div class="work-item" data-category="painting">
+      <img src="images/painting_body.jpeg" alt="Painting">
+      <p>Painting</p>
+    </div>
+
+    <div class="work-item" data-category="painting">
+      <img src="images/painting_flower2.jpeg" alt="Painting">
+      <p>Painting</p>
+    </div>
+
+    <div class="work-item" data-category="glass">
+      <img src="images/glass (2).jpeg" alt="Glass">
+      <p>Glass</p>
+    </div>
+
+    <div class="work-item" data-category="glass">
+      <img src="images/glass (3).jpeg" alt="Glass">
+      <p>Glass</p>
+    </div>
+
+  </div>
+</section>
+
+<script src="arena.js"></script>
+
+<script>
+const grid = document.querySelector('.works-grid');
+const buttons = document.querySelectorAll('.works-filter button');
+
+function filterWorks() {
+  const filter = document.querySelector(
+    '.works-filter button.active'
+  ).dataset.filter;
+
+  document.querySelectorAll('.work-item').forEach(item => {
+    item.style.display =
+      filter === 'all' || item.dataset.category === filter
+        ? 'block' : 'none';
+  });
+}
+
+buttons.forEach(button => {
+  button.addEventListener('click', () => {
+    buttons.forEach(b => b.classList.remove('active'));
+    button.classList.add('active');
+    filterWorks();
+  });
+});
+
+async function loadWorks() {
+  try {
+    const categories = ['painting', 'glass', 'pieces'];
+    const results = await Promise.all(
+      categories.map(category => getArenaImages(category))
+    );
+
+    const fragment = document.createDocumentFragment();
+
+    results.forEach((blocks, index) => {
+      blocks.forEach(block => {
+        const url = block.image?.display?.url
+          || block.image?.original?.url;
+
+        if (!url) return;
+
+        const item = document.createElement('div');
+        item.className = 'work-item';
+        item.dataset.category = categories[index];
+
+        const img = document.createElement('img');
+        img.src = url;
+        img.loading = 'lazy';
+        img.alt = block.alt_text || block.title || '';
+
+        const caption = document.createElement('p');
+        const title = block.title || '';
+        const cleanTitle = /\.(jpeg|jpg|png|webp|heic)$/i.test(title)
+          ? '' : title;
+
+        caption.textContent = [cleanTitle, block.description]
+          .filter(Boolean).join('\n');
+
+        caption.style.color = '#888';
+        caption.style.whiteSpace = 'pre-line';
+
+        item.append(img, caption);
+        fragment.appendChild(item);
+      });
+    });
+
+    grid.replaceChildren(fragment);
+    filterWorks();
+
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+loadWorks();
+</script>
+
+</body>
+</html>
+
