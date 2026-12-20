@@ -6,6 +6,17 @@ const arenaChannels = {
 
 async function getArenaImages(category) {
   const slug = arenaChannels[category];
+  const cacheKey = "arena-" + slug;
+
+  try {
+    const cached = JSON.parse(
+      sessionStorage.getItem(cacheKey)
+    );
+
+    if (cached && Date.now() - cached.time < 60000) {
+      return cached.images;
+    }
+  } catch (error) {}
 
   const response = await fetch(
     `https://api.are.na/v2/channels/${slug}/contents?per=100`
@@ -17,7 +28,16 @@ async function getArenaImages(category) {
 
   const data = await response.json();
 
-  return (data.contents || []).filter(
-    block => block.class === "Image"
-  ).reverse();
+  const images = (data.contents || [])
+    .filter(block => block.class === "Image")
+    .reverse();
+
+  try {
+    sessionStorage.setItem(cacheKey, JSON.stringify({
+      time: Date.now(),
+      images: images
+    }));
+  } catch (error) {}
+
+  return images;
 }

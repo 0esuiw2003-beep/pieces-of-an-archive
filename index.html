@@ -61,6 +61,16 @@ h1 {
   <h1>Pieces of an Archive</h1>
 </section>
 
+<script src="arena.js"></script>
+
+<script>
+Promise.allSettled([
+  getArenaImages('painting'),
+  getArenaImages('glass'),
+  getArenaImages('pieces')
+]);
+</script>
+
 <script>
 if (!new URLSearchParams(window.location.search).has('home')) {
   setTimeout(() => {
