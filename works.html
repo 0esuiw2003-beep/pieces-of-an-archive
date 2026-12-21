@@ -205,6 +205,22 @@ buttons.forEach(button => {
   });
 });
 
+function getWorkInfo(block) {
+  let size = 100;
+
+  const description = (block.description || '').split(/\r?\n/).filter(line => {
+    const match = line.match(/^\s*size\s*:\s*(\d+)\s*%\s*$/i);
+
+    if (match) {
+      size = Math.min(300, Math.max(30, Number(match[1])));
+      return false;
+    }
+
+    return true;
+  }).join('\n').trim();
+
+  return { size, description };
+}
 async function loadWorks() {
   try {
     const categories = ['painting', 'glass', 'pieces'];
@@ -235,7 +251,7 @@ async function loadWorks() {
         const cleanTitle = /\.(jpeg|jpg|png|webp|heic)$/i.test(title)
           ? '' : title;
 
-        const info = arenaInfo(block);
+        const info = getWorkInfo(block);
 const span = Math.ceil(info.size / 100);
 
 item.dataset.span = span;
