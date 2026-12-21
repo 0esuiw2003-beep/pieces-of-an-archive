@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pieces of an Archive</title>
+
+<style>
+body {
+  margin: 0;
+  background: white;
+  font-family: Arial, sans-serif;
+}
+
+.back {
+  position: fixed;
+  top: 25px;
+  left: 25px;
+  color: black;
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.back:hover {
+  color: red;
+}
+
+.detail {
+  padding: 80px 7% 50px;
+  text-align: center;
+}
+
+.detail img {
+  max-width: 100%;
+  max-height: 80vh;
+  width: auto;
+  height: auto;
+}
+
+#caption {
+  color: #888;
+  font-size: 12px;
+  line-height: 1.7;
+  margin-top: 20px;
+  white-space: pre-line;
+}
+</style>
+</head>
+
+<body>
+
+<a class="back" href="works.html">Back</a>
+
+<div class="detail">
+  <img id="artwork" alt="" hidden>
+  <p id="caption"></p>
+</div>
+
+<script src="arena.js"></script>
+
+<script>
+async function loadDetail() {
+  const params = new URLSearchParams(location.search);
+  const id = params.get('id');
+  const category = params.get('category');
+
+  if (!id || !category) return;
+
+  try {
+    let block;
+
+    try {
+      const saved = JSON.parse(sessionStorage.getItem('selectedWork'));
+      if (String(saved?.id) === id) block = saved;
+    } catch (error) {}
+
+    if (!block) {
+      const blocks = await getArenaImages(category);
+      block = blocks.find(b => String(b.id) === id);
+    }
+
+    if (!block) return;
+
+    const img = document.getElementById('artwork');
+
+    img.src = block.image?.large?.url
+      || block.image?.display?.url
+      || block.image?.original?.url;
+
+    img.hidden = false;
+    img.alt = block.alt_text || block.title || '';
+
+    const title = block.title || '';
+    const description = (block.description || '')
+      .split(/\r?\n/)
+      .filter(line => !/^\s*size\s*:/i.test(line))
+      .join('\n');
+
+    document.getElementById('caption').textContent =
+      [title, description].filter(Boolean).join('\n');
+
+  } catch (error) {
+    console.error(error);
+  }
+}
+
+loadDetail();
+</script>
+
+</body>
+</html>

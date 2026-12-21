@@ -243,6 +243,16 @@ async function loadWorks() {
 
         const img = document.createElement('img');
         img.src = url;
+        img.style.cursor = 'zoom-in';
+
+img.addEventListener('click', () => {
+  try {
+    sessionStorage.setItem('selectedWork', JSON.stringify(block));
+  } catch (error) {}
+
+  window.location.href =
+    `detail.html?category=${categories[index]}&id=${block.id}`;
+});
         img.loading = 'lazy';
         img.alt = block.alt_text || block.title || '';
 
