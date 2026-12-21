@@ -109,16 +109,29 @@
     margin-top: 12px;
   }
 
-  @media (max-width: 700px) {
-    .works {
-      padding: 100px 7%;
-    }
+ .work-item[data-span="2"] {
+  grid-column: span 2;
+}
 
-    .works-grid {
-      grid-template-columns: repeat(2, 1fr);
-      gap: 30px 15px;
-    }
+.work-item[data-span="3"] {
+  grid-column: span 3;
+}
+
+@media (max-width: 700px) {
+  .works {
+    padding: 100px 7%;
   }
+
+  .works-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px 15px;
+  }
+
+  .work-item[data-span="3"] {
+    grid-column: span 2;
+  }
+}
+
 </style>
 
 <section id="works" class="works">
@@ -222,8 +235,15 @@ async function loadWorks() {
         const cleanTitle = /\.(jpeg|jpg|png|webp|heic)$/i.test(title)
           ? '' : title;
 
-        caption.textContent = [cleanTitle, block.description]
-          .filter(Boolean).join('\n');
+        const info = arenaInfo(block);
+const span = Math.ceil(info.size / 100);
+
+item.dataset.span = span;
+item.style.width = (info.size / span) + '%';
+item.style.justifySelf = 'center';
+
+caption.textContent = [cleanTitle, info.description]
+  .filter(Boolean).join('\n');
 
         caption.style.color = '#888';
         caption.style.whiteSpace = 'pre-line';
